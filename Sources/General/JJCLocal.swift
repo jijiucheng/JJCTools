@@ -192,6 +192,15 @@ extension JJCLocal {
     ///   - bundle 参数获取 mainBundle 优先级高于通过 objClass 参数获取 mainBundle；
     /// - 返回参数一：是否是中文；
     /// - 返回参数二：当前语言环境
+    /// ------------------------------------------
+    /// 标签         语言-文字-区域      最常用场景                        备注
+    /// zh-Hans     中文-简体           泛指“简体中文”，不特指任何国家/地区  微软、苹果、Android 都把它当作“简体中文”的默认标签
+    /// zh-Hant     中文-繁体           泛指“繁体中文”，不特指任何国家/地区  同理，当作“繁体中文”的默认标签
+    /// zh-Hans-CN  中文-简体-中国大陆   大陆地区的简体中文                 和 zh-Hans 内容几乎一样，只是额外带上了“CN”区域限定
+    /// zh-Hant-CN  中文-繁体-中国大陆   大陆地区的繁体中文                 极少用到，理论上供“大陆发布的繁体版”使用
+    /// zh-TW       中文-台湾（隐含繁体） 台湾正体中文                      因为台湾默认用繁体，所以省略了 Hant；等价于 zh-Hant-TW
+    /// zh-HK       中文-香港（隐含繁体） 香港繁体中文                      香港同样默认用繁体，等价于 zh-Hant-HK
+    /// zh-Hans-US  中文-简体-美国       美国华人社区的简体中文             主要出现在本地化包里，表示“在美华人使用的简体”
     public static func jjc_isChinese(_ bundle: Bundle? = nil, objClass: AnyClass? = nil) -> (isChinese: Bool, language: String) {
         let preferredLang = JJCLocal.jjc_language(bundle, objClass: objClass)
         switch String(describing: preferredLang) {

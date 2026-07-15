@@ -113,7 +113,7 @@ extension UIBarButtonItem {
     /// UIBarButtonItem - 简版 - 初始化导航栏按钮（默认）
     public class func jjc_paramsByCustom(_ isRight: Bool = false, image: UIImage, target: Any?, action: Selector) -> UIBarButtonItem {
         let frame = CGRect(x: 0, y: 0, width: 44, height: 44)
-        let insets = UIEdgeInsets(top: 7, left: 0, bottom: 7, right: 0)
+        let insets = UIEdgeInsets(top: 3, left: 0, bottom: 10, right: 0)
         return jjc_params(frame: frame, image: image, contentInsets: insets, horizontalAlignment: isRight ? .right : .left, target: target, action: action)
     }
     
